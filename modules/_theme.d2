@@ -1,0 +1,56 @@
+vars: {
+  ld_stroke: "#7C3AED"
+  runtime_stroke: "#2563EB"
+  agent_stroke: "#0891B2"
+  feedback_stroke: "#16A34A"
+  ext_stroke: "#D97706"
+  neutral_stroke: "#71717A"
+  radius: 12
+  note_radius: 8
+}
+
+classes: {
+  ld_container: {
+    style: {
+      stroke: ${ld_stroke}
+      border-radius: ${radius}
+    }
+  }
+
+  runtime_container: {
+    style: {
+      stroke: ${runtime_stroke}
+      border-radius: ${radius}
+    }
+  }
+
+  agent_container: {
+    style: {
+      stroke: ${agent_stroke}
+      border-radius: ${radius}
+    }
+  }
+
+  feedback_container: {
+    style: {
+      stroke: ${feedback_stroke}
+      border-radius: ${radius}
+    }
+  }
+
+  extension_container: {
+    style: {
+      stroke: ${ext_stroke}
+      stroke-dash: 4
+      border-radius: ${radius}
+    }
+  }
+
+  boundary_note: {
+    style: {
+      stroke: ${neutral_stroke}
+      border-radius: ${note_radius}
+      font-size: 14
+    }
+  }
+}

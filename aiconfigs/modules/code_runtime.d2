@@ -1,0 +1,18 @@
+runtime: {
+  class: runtime_container
+  label: "Application Runtime"
+
+  app: "Application / Service"
+  sdk: "LaunchDarkly AI SDK"
+  resolve: "AI Config Evaluation"
+  resolved_config: "Resolved Config"
+  model_call: "Model Invocation"
+  app_response: "Application Response"
+}
+
+boundary: {
+  class: boundary_note
+  label: "Key Boundary"
+
+  note: "AI Configs return configuration.\nApplication invokes provider directly."
+}

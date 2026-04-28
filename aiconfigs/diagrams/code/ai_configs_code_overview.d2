@@ -1,0 +1,45 @@
+direction: right
+title: "AI Configs for Code - Reference Architecture"
+
+layout-engine: elk
+
+...@../../../modules/_theme
+...@../../../modules/_shared_control_plane
+...@../../../modules/_shared_feedback_loop
+...@../../../modules/_extension_points
+...@../../modules/code_runtime
+
+ld.authoring -> ld.config
+ld.config -> ld.variations
+ld.config -> ld.targeting
+ld.targeting -> ld.runtime_controls
+ld.runtime_controls -> ld.experiments
+ld.runtime_controls -> ld.evals
+ld.runtime_controls -> ld.monitoring
+
+runtime.app -> runtime.sdk
+runtime.sdk -> runtime.resolve
+
+ld.config -> runtime.resolve
+ld.targeting -> runtime.resolve
+ld.runtime_controls -> runtime.resolve
+
+runtime.resolve -> runtime.resolved_config
+runtime.resolved_config -> runtime.model_call
+runtime.model_call -> runtime.app_response
+
+runtime.model_call -> extensions.provider
+runtime.resolved_config -> extensions.tools
+runtime.resolved_config -> extensions.retrieval
+
+runtime.model_call -> feedback.metrics
+feedback.metrics -> feedback.scores
+feedback.metrics -> feedback.results
+
+feedback.metrics -> ld.monitoring
+feedback.scores -> ld.evals
+feedback.results -> ld.experiments
+
+ld.monitoring -> ld.runtime_controls
+
+boundary.note -> runtime.model_call

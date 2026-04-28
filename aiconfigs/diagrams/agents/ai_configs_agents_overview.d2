@@ -1,0 +1,45 @@
+direction: right
+title: "AI Configs for Agents - Reference Architecture"
+
+layout-engine: elk
+
+...@../../../modules/_theme
+...@../../../modules/_shared_control_plane
+...@../../../modules/_shared_feedback_loop
+...@../../../modules/_extension_points
+...@../../modules/agent_runtime
+
+ld.authoring -> ld.config
+ld.config -> ld.variations
+ld.config -> ld.targeting
+ld.targeting -> ld.runtime_controls
+ld.runtime_controls -> ld.experiments
+ld.runtime_controls -> ld.evals
+ld.runtime_controls -> ld.monitoring
+
+agent_runtime.agent_app -> agent_runtime.sdk
+agent_runtime.sdk -> agent_runtime.resolve
+
+ld.config -> agent_runtime.resolve
+ld.targeting -> agent_runtime.resolve
+ld.runtime_controls -> agent_runtime.resolve
+
+agent_runtime.resolve -> agent_runtime.resolved_agent_config
+agent_runtime.resolved_agent_config -> agent_runtime.orchestration
+agent_runtime.orchestration -> agent_runtime.agent_output
+
+agent_runtime.orchestration -> extensions.provider
+agent_runtime.resolved_agent_config -> extensions.tools
+agent_runtime.resolved_agent_config -> extensions.retrieval
+
+agent_runtime.orchestration -> feedback.metrics
+feedback.metrics -> feedback.scores
+feedback.metrics -> feedback.results
+
+feedback.metrics -> ld.monitoring
+feedback.scores -> ld.evals
+feedback.results -> ld.experiments
+
+ld.monitoring -> ld.runtime_controls
+
+boundary.note -> agent_runtime.orchestration
