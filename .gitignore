@@ -1,3 +1,1 @@
-output/
-*.svg
-*.png
+# Diagram exports under output/ are tracked; add patterns here if needed.
